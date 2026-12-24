@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "command-agent"
+version = "0.2.0"
+description = "Command-Agent for AFSIM: task bridging, live reallocation, paired-evidence tooling"
+requires-python = ">=3.11"
+# scipy/numpy are required by the Hungarian WTA baseline in
+# command_agent/baseline_allocators.py. Everything else the paper experiments
+# need is in the standard library.
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[tool.setuptools.packages.find]
+# orchestrator/eval hold the domain-independent offline tools (file manifests and
+# JSONL telemetry checks). The civilian rescue packages were removed.
+include = ["orchestrator*", "eval*", "command_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
