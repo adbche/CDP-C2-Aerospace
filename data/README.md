@@ -1,8 +1,8 @@
 # CDP-C2 Held-Out Evaluation Dataset & Audit Manifest
 
-This directory contains all five canonical held-out per-episode datasets, two seed-`20261201` microscopic trajectory/event CSVs, and Common Random Numbers (CRN) statistical outputs supporting every table and figure of `main.tex`. Integer scenario seed identifiers (`20261116`, `20261117` for IADS development tuning and `1` for BVR tuning; `20261201..20261230` and `101..110` for held-out evaluation) are fixed pseudo-random number generator seeds rather than execution calendar dates (all runs were executed in November 2026).
+This directory contains all six canonical held-out per-episode datasets, two seed-`20261201` microscopic trajectory/event CSVs, and Common Random Numbers (CRN) statistical outputs supporting every table and figure of `main.tex`. Integer scenario seed identifiers (`20261116`, `20261117` for IADS development tuning and `1` for BVR tuning; `20261201..20261230` and `101..110` for held-out evaluation) are fixed pseudo-random number generator seeds rather than execution calendar dates (Benchmarks 1--3 were executed in November 2026; Benchmark 4 was executed in December 2026 on provider-resolved `deepseek-v4.1-flash`).
 
-## 1. Episode Accounting (`1,570` Unique Episodes / `1,600` Tabulated Cohort Rows)
+## 1. Episode Accounting (`1,630` Unique Episodes / `1,640` Executed Runs / `1,670` Tabulated Cohort Rows)
 
 | File | Benchmark & Scope | Tabulated Rows | Unique New Episodes | Notes on Shared Reference Runs |
 |---|---|---:|---:|---|
@@ -11,7 +11,8 @@ This directory contains all five canonical held-out per-episode datasets, two se
 | `iads_prior_sensitivity.csv` | Benchmark 1: Uncalibrated Boundary Prior `theta_0^{agg}` Sensitivity (`S=10`, seeds `20261201..20261210`, 2 arms) | 20 | 20 | Compares `cdp_wo_system2_misprior` vs. `cdp_full_deepseek_misprior` |
 | `bvr_lockstep_main.csv` | Benchmark 2: Multi-Scale BVR Air Combat (`4v4, 6v6, 8v8` x `8` arms x `S=10` seeds `101..110` x `R=5` replicates) | 1,200 | 1,200 | 1,200 separately executed AFSIM 2.9 lockstep runs nested within `S=10` paired seeds per scale (`0` missing `DA_pct`, `LBR`, `EE_s`, `TEA_pct`, or `S_comp` cells) |
 | `edge_budget_8b_vs_32b.csv` | Benchmark 3: Strict `6.0 s` Frame-Drop Deadline Stress (`Qwen3-8B` vs. `Qwen3-32B`, `S=10`, 4 arms) | 40 | 40 | Evaluates `direct_l1` vs. `cdp_full` on 6 GB VRAM edge host |
-| **Total** | **Three Held-Out AFSIM 2.9 Benchmarks** | **1,600** | **1,570** | `1,600 - 30 shared reference rows = 1,570 unique episodes` |
+| `iads_nonstationary_roe.csv` | Benchmark 4: Dynamic Natural-Language ROE & Mid-Episode Regime Shift (`t=220 s`, `S=10` seeds `20261201..20261210`, 7 arms, December 2026 endpoint `deepseek-v4.1-flash`) | 70 | 60 | `60` new ROE-conditioned LLM episodes (`Austerity`, `VIP Protection`, `Mid-Episode Shift` across `CDP-C2` vs. `Direct-Action`) + `10` deterministic static-policy verification rows (`cdp_wo_system2_roe_blind`, reproducing `cdp_wo_system2` identically) |
+| **Total** | **Four Held-Out AFSIM 2.9 Benchmarks** | **1,670** | **1,630** | `1,670` tabulated rows (`1,640` separately executed runs; `1,570` frozen core Benchmarks 1–3 + `60` unique new ROE LLM episodes + `10` deterministic static verification runs) |
 
 Additional diagnostic artifacts in this directory (making all panels of Fig. 5 directly reproducible from `data/`):
 - `seed20261201_trajectory_trace.csv` (`84` rows): 5 s barrier-by-barrier telemetry of `cdp_full_qwen8b` on held-out seed `20261201` plotted in Fig. 5 (middle panel):
@@ -63,8 +64,10 @@ Raw CSV header columns (`24` columns):
 - `bvr_unfinished_enemy_kills_errata.csv`: `33ce20c7f16244a0caebb7a5260c49fccd12a908994378129ba6b507958e7287`
 - `edge_budget_8b_vs_32b.csv`: `f22f61dfb12369fe60b30ac4105c056f3a8a2624ea88f288f39491eab3e6a4c5`
 - `iads_30seed_main.csv`: `f4dee68ff5f6e97ca619cffe7e4adbd788e6bcb0631c66399235b9fcb30b469a`
+- `iads_nonstationary_roe.csv`: `7f41d7661177c2562ab6140dedf5aef84c77d3db5653c8c358ef3ebdcd6bbe7e`
 - `iads_prior_sensitivity.csv`: `da91083fe6a389c61a3729d0abd2cb0a6f1983c915cb57a05da37f520a638a8e`
 - `iads_qwen8b_ablation.csv`: `28b907ecce0f57629c51f11329cb44f19973577986d0b4ecf0f92cc933aa5279`
 - `seed20261201_mission_events.csv`: `0080ebc4055696e09c68cf17aeefb0f2f52b1c21395adb01ab38f8ddddd2c989`
 - `seed20261201_trajectory_trace.csv`: `a219e125884ecbe6a1929915196945ce2483a246dcc42623f1c5d62e971d312a`
 - `statistical_audit.json`: `54763eaa2fb673af4b66b046f1631800731868986e94b94a0da982075b4f882f`
+- `statistical_audit_roe.json`: `ffbe0af170acc13a5990437b9897a99bc960baa3ffde241f324c7628c817fe76`
